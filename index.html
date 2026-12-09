@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המדריך לחייל · שדות האלה</title>
+<meta name="claude:search" content="אתר מידע בעברית לחיילי הבסיס: חיילים חדשים וחיילי חובה. זכויות ת״ש, נהלי שלישות, שעות חדר אוכל וסופר האלה עם מה פתוח עכשיו, רפואה, משמעת, דת, יוהל״ם, לוח היסעים עם ההסעה הבאה, תאי תעודות, טלפונים, וצ׳אט בסגנון בוט הודעות עם תפריט שאלות. עיצוב טבעי בירוק מרווה, שמש, גבעות ואיילנד, כמו עלון קליטה לחייל החדש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+/* VOICE: חם, ברור ומזמין, כמו העלון של הגף.
+   IDEA: עלון הקליטה של שדות האלה הופך לאתר: עננים לבנים על שדה מרווה.
+   PICTURE: נוף הכנף, שמש, גבעות ואיילנד, ולוח "פתוח עכשיו" חי.
+   COLOUR and TYPE: מרווה, ירוק יער, ליים שדה, חום אדמה, שמש כתומה; גופן אחד בכל האתר: Assistant.
+   LAYOUT: נוף בראש, תפריט עננים, לוח שעות חי, פרקים בכרטיסים, צ׳אט, טלפונים. */
+:root{color-scheme:light dark;--f:Assistant,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;
+--bg:light-dark(#e3eae1,#101a12);--card:light-dark(#fff,#18261b);--ink:light-dark(#3b2a1e,#ece9df);
+--mute:light-dark(#6b5848,#b3b8a8);--forest:light-dark(#0b5a2f,#7fd39a);--leaf:light-dark(#5f8f1c,#a9d45a);
+--sun:#f6b21b;--line:light-dark(#d3dccf,#2a3b2d);--chip:light-dark(#eef3ec,#203224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);overflow-x:clip}
+button,input,textarea{font-family:inherit}
+h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.1;text-wrap:balance;margin:0;color:var(--forest)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+h3{font-size:20px;color:var(--leaf)}
+a{color:var(--forest);font-weight:700}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{color:var(--mute);max-width:46em;margin:0 0 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff}
+:root nav{background:light-dark(#0b5a2f,#0c2414)}
+nav .wrap{display:flex;gap:16px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{font-weight:700;font-size:19px;flex:none;margin-inline-end:8px}
+nav a{color:#e9f3e4;text-decoration:none;padding:8px 2px;flex:none;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{padding-bottom:0;position:relative}
+.hero .wrap{max-width:860px;display:grid;gap:18px;position:relative}
+.hero .t{text-align:center}
+.hero small{font-weight:700;color:var(--leaf);font-size:20px}
+.hero{padding-top:clamp(16px,2.5vw,28px)}
+.hero h1{font-size:clamp(30px,4.5vw,44px);margin:0}
+.hero p{display:none}
+.scene{display:block;width:100vw;height:clamp(150px,22vw,230px);margin:-70px calc(50% - 50vw) 0;position:relative;z-index:0;pointer-events:none}
+.hero .chat{position:relative;z-index:1;box-shadow:0 14px 40px light-dark(#0b5a2f33,#0008)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:light-dark(#0b5a2f,#0c2414);color:#fff}
+.av{width:44px;height:44px;border-radius:50%;flex:none;background:#e3eae1;display:grid;place-items:center;overflow:hidden}
+.bar b{display:block;font-weight:700;font-size:18px;line-height:1.1}
+.bar small{color:#bfe3c4;font-size:14px}
+.bar .home{margin-inline-start:auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;font:700 15px var(--f);cursor:pointer}
+.log{background:light-dark(#efeae0,#0e1510);background-image:radial-gradient(light-dark(#e2dccd,#18221a) 1.5px,transparent 1.6px);background-size:22px 22px}
+.msg{max-width:min(82%,520px);padding:8px 12px 4px;border-radius:14px;font-size:16.5px;box-shadow:0 1px 1px #0000001a;line-height:1.5}
+.msg .tx{white-space:pre-wrap}
+.msg time{display:block;text-align:left;font-size:12px;color:var(--mute);margin-top:2px}
+.msg.u{align-self:flex-end;background:light-dark(#d6f5c4,#1f4a26);color:var(--ink);border-start-end-radius:4px}
+.msg.b{align-self:flex-start;background:var(--card);color:var(--ink);border-start-start-radius:4px;min-width:min(260px,82%)}
+.msg a.ph{color:light-dark(#0a7a3c,#7fd39a);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.acts{margin:6px -12px -4px;border-top:1px solid var(--line);display:grid}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;background:none;color:light-dark(#0a7a3c,#7fd39a);font:600 16.5px var(--f);cursor:pointer;border-top:1px solid var(--line)}
+.act:first-child{border-top:0}
+.act:hover{background:var(--chip)}
+.act svg{width:20px;height:20px;flex:none}
+.shade{position:absolute;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3;border-radius:inherit}
+.sheet{position:absolute;inset:auto 0 0;max-height:86%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--card);border-radius:24px 24px 0 0;transform:translateY(102%);transition:transform .25s ease;z-index:4}
+.chat.open .shade{opacity:1;pointer-events:auto}.chat.open .sheet{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet,.shade{transition:none}}
+.sheet header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sheet header b{text-align:center;font-size:18px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--ink);cursor:pointer;border-radius:50%}
+.rows{overflow-y:auto;padding:0 8px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 2px;background:var(--card);border-top:1px solid var(--line);scrollbar-width:none}
+.qk{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid light-dark(#0a7a3c,#7fd39a);background:var(--card);color:light-dark(#0a7a3c,#7fd39a);font:700 15px var(--f);cursor:pointer}
+.qk:hover{background:var(--chip)}.qk.sos{border-color:light-dark(#b4441a,#ff9b6b);color:light-dark(#b4441a,#ff9b6b)}
+.ti{font-size:20px;line-height:1}
+.typing{display:flex;gap:5px;padding:14px 16px!important;min-width:0!important}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:.4;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+.row .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--chip);color:light-dark(#0a7a3c,#7fd39a);flex:none}
+.row.sos .ic{color:light-dark(#b4441a,#ff9b6b);background:light-dark(#fbe9e1,#3a2219)}
+.row.has{display:flex;gap:12px;align-items:center}
+.noic .row .ic,.noic .qk .ti{display:none}
+.row{display:block;width:100%;text-align:start;padding:13px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 18px/1.3 var(--f);cursor:pointer}
+.row small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.row:hover{background:var(--chip)}
+.row.sos{color:light-dark(#b4441a,#ff9b6b)}
+.sheet p{margin:0;padding:12px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.rays{animation:spin 40s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes spin{to{transform:rotate(360deg)}}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 17px var(--f);border:2px solid var(--forest);cursor:pointer;text-decoration:none;background:var(--forest);color:#fff}
+:root .btn{color:light-dark(#fff,#0c2414)}
+.btn.s{background:transparent;color:var(--forest)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.menu{background:light-dark(#5f8f1c,#1d3a1f)}
+.clouds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.clouds a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:72px;padding:10px 14px;background:var(--card);border-radius:40px;color:var(--ink);text-decoration:none;font:700 20px/1.15 var(--f);box-shadow:0 4px 0 light-dark(#4a7314,#0e2210)}
+.clouds a:hover{transform:translateY(-2px)}
+.now{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:6px}
+.st{background:var(--card);border-radius:22px;padding:14px 18px;border:1px solid var(--line)}
+.st b{display:block;font-size:18px}
+.pill{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.pill.on{background:light-dark(#dff3d2,#234d24);color:light-dark(#1f6a12,#b6f08c)}
+.pill.off{background:light-dark(#f5e3d6,#4a2c1f);color:light-dark(#8a3d12,#ffc49c)}
+.st span.h{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.clock{color:var(--mute);font-size:15px}
+section.sec:nth-of-type(even){background:light-dark(#d8e3d4,#142218)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border-radius:26px;padding:18px 22px;border:1px solid var(--line)}
+.card p{margin:6px 0 0;white-space:pre-line}
+#transport td+td{white-space:normal}
+a.wa{display:inline-block;direction:rtl;white-space:nowrap;color:light-dark(#0a7a3c,#7fd39a);font-weight:700}
+.card ul{margin:6px 0 0;padding-inline-start:20px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--mute);background:var(--chip);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px var(--f);cursor:pointer}
+.tab[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:light-dark(#fff,#0c2414)}
+.search{width:100%;max-width:480px;min-height:46px;font:16px var(--f);padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
+.empty{color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+td+td{text-align:left}
+.num,td+td{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--card);border-radius:28px;border:1px solid var(--line);height:clamp(460px,calc(100svh - 190px),760px);overflow:hidden}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 15px var(--f);cursor:pointer}
+.log{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+form.in{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
+form.in textarea{flex:1;resize:none;height:48px;font:16px var(--f);padding:11px 16px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.phones div{background:var(--card);border-radius:22px;padding:14px 18px;border:1px solid var(--line)}
+.phones b{display:block}.phones .num{font-size:20px;color:var(--forest)}
+.phones small{display:block;color:var(--mute)}
+.fact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+footer{background:light-dark(#0b5a2f,#0c2414);color:#dfeadb;font-size:15px}
+footer b{font-size:24px;font-weight:700;display:block;color:#fff}
+@media(max-width:760px){.fact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .msg{max-width:92%}
+  nav,.hero .t,.scene{display:none}
+  .hero{padding:0}.hero .wrap{gap:0}
+  .hero .chat{height:100svh;border-radius:0;border:0;box-shadow:none}
+  .sheet{border-radius:20px 20px 0 0}
+  .bar{padding-top:max(10px,env(safe-area-inset-top))}
+  form.in{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>שדות האלה</b><a href="#chat">צ׳אט</a><a href="#now">פתוח עכשיו</a><a href="#phones">טלפונים</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div class="t">
+    <small>שדות האלה · גף כ״א חובה</small>
+    <h1>איך אפשר לעזור?</h1>
+    <p>בוחרים נושא ומקבלים תשובה: זכויות, שעות, רפואה, נהלים וטלפונים.</p>
+  </div>
+  <div class="chat" id="chat">
+    <div class="bar"><span class="av"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path d="M0 30c12-5 30-5 44 0v14H0z" fill="#92c40c"/><circle cx="33" cy="12" r="6" fill="#fbbf1e"/><path d="M10 26c0-5 5-7 12-7s12 2 12 7-4 6-8 6h-8c-5 0-8-2-8-6z" fill="#b9814f"/><path d="M30 20l4-8 4 2-3 8z" fill="#b9814f"/><path d="M34 12l-1-7M37 13l2-7" stroke="#3b2a1e" stroke-width="1.6" stroke-linecap="round"/><path d="M13 30v7M17 31v6M27 31v6M31 30v7" stroke="#7a4e2d" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><b>איילנדבוט</b><small>שדות האלה · מענה מיידי</small></span><button class="home" id="home" type="button">התחלה מחדש</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="quick" id="quick" aria-label="קיצורים"></div>
+    <form class="in" id="f"><textarea id="t" placeholder="כתבו שאלה בשפה חופשית..." aria-label="שאלה"></textarea><button class="btn" id="send">שליחה</button></form>
+    <div class="shade" id="shade"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><header><button class="x" id="shX" type="button" aria-label="סגירה">×</button><b id="shT">פתחו תפריט</b><span></span></header><div class="rows" id="rows"></div><p>הקישו על נושא כדי לבחור אותו</p></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g transform="translate(470 80)"><g class="rays" stroke="#f39a1e" stroke-width="5" stroke-linecap="round"><g id="ray"><line x1="0" y1="-52" x2="0" y2="-70"/></g><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(150)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(210)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(300)"/><use href="#ray" transform="rotate(330)"/></g><circle r="42" fill="#fbbf1e"/><circle r="42" fill="#fff" opacity=".18" transform="translate(-10 -10) scale(.6)"/></g>
+    <g fill="#fff"><path d="M400 120c0-14 14-22 26-16 6-14 28-14 34 0 14-4 26 6 22 18h40c8 0 8 10 0 10H396c-10 0-10-12 4-12z"/><path d="M60 70c0-10 10-16 19-12 5-10 21-10 25 0 10-3 19 4 16 13h22c6 0 6 8 0 8H56c-8 0-8-9 4-9z" opacity=".9"/></g>
+    <path d="M0 300C120 250 240 262 340 290S520 310 600 280V380H0z" fill="#6c9a23"/>
+    <path d="M0 330C160 300 300 300 420 320S560 340 600 326V380H0z" fill="#92c40c"/>
+    <g transform="translate(110 150)"><path d="M28 150c4-40 2-70-6-96M28 110c-14-16-26-20-36-20M30 90c12-12 24-14 34-12" stroke="#7a4b2c" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="20" cy="40" r="50" fill="#2f5d2a"/><circle cx="-20" cy="66" r="38" fill="#355f2c"/><circle cx="60" cy="60" r="40" fill="#28512a"/><circle cx="10" cy="20" r="26" fill="#3f6f33"/></g>
+    <g transform="translate(330 170)">
+      <ellipse cx="64" cy="122" rx="78" ry="8" fill="#3b5d12" opacity=".35"/>
+      <g fill="#7a4e2d"><rect x="14" y="70" width="11" height="52" rx="5"/><rect x="34" y="72" width="11" height="50" rx="5"/><rect x="92" y="70" width="11" height="52" rx="5"/><rect x="110" y="70" width="11" height="52" rx="5"/></g>
+      <path d="M6 54c0-24 22-34 56-34s62 6 66 30c3 20-12 32-40 32H40C16 82 6 74 6 54z" fill="#b9814f"/>
+      <path d="M22 70c20 8 70 8 96-4" stroke="#f3e5cf" stroke-width="4" fill="none" opacity=".8"/>
+      <path d="M40 32c20-6 50-6 74 2" stroke="#e9d6b8" stroke-width="3" fill="none"/>
+      <path d="M118 36c6-12 10-24 16-34l14 6c-4 14-8 26-14 36z" fill="#b9814f"/>
+      <path d="M128 4c4-6 14-8 22-4 6 4 6 14 2 20l-18 6z" fill="#a8703f"/>
+      <path d="M140 0l-6-30M148 2l4-30" stroke="#3b2a1e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="146" cy="8" r="2.4" fill="#2a1b10"/>
+    </g>
+  </svg>
+</div></header>
+
+<section id="now" class="band"><div class="wrap">
+  <h2>מה פתוח עכשיו</h2>
+  <p class="clock" id="clock"></p>
+  <div class="now" id="nowg"></div>
+</div></section>
+
+<section id="phones" class="sec band"><div class="wrap">
+  <h2>טלפונים חשובים</h2>
+  <p class="lead">קידומת לטלפון מטכ״לי: <span class="num">0000</span> ואחריה הספרות של השלוחה.</p>
+  <div class="phones" id="ph"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <b>מאחלים בהצלחה ושירות מוצלח!</b>
+  גף כ״א חובה, שדות האלה. נכתב בלשון זכר אך מיועד לנשים ולגברים כאחד. המידע מבוסס על עלון החייל החדש ואינו מחליף פקודות; בכל ספק פנו לשלישות היחידות ולמפקדים.
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={new:'חייל חדש',hova:'שירות חובה',keva:'קבע'};
+const R=[
+{t:'hova',h:'סיוע כלכלי במצוקה',b:'מגיעים למשרד הת״ש ומקבלים מענה במגוון דרכים: תו קנייה מיידי של 150 עד 300 ₪ שנכנס לחוגר תוך 48 שעות, מענק כלכלי לחשבון, תווי קנייה בחוגר, או מוצר אל״ח לבית (נדרש ביקור בית).'},
+{t:'hova',h:'מסמכים לבקשת סיוע',b:'לכל בקשות הסיוע נדרשים אישורים כלכליים: דפי עובר ושב, פירוט כרטיס אשראי וריכוז יתרות.'},
+{t:'hova',h:'חייל בודד',b:'150 ₪ אוטומטית בחוגר, פתרון דיור צה״לי או פתרון שכרי (שכר דירה או הוצאות אחזקת דירה), וחופשות לפי סוג הבודד.'},
+{t:'hova',h:'החייל הנשוי',b:'זכאי להטבת תשמ״ש נשוי בהתאם לסטטוס בן או בת הזוג.'},
+{t:'hova',h:'תשמ״ש הורים',b:'150 ₪ אוטומטית בחוגר, וזכאות כספית למוטב התשמ״ש.'},
+{t:'hova',h:'ימי חופשה',b:'חייל חובה זכאי בשנה קלנדרית ל־18 ימי חופשה ול־5 ימי מפקד. צבירה תלויה ברמת הפעילות. מתכננים מול המפקדים.'},
+{t:'new',h:'קליטה דיגיטלית ואפסנאות',b:'כל חייל חדש עובר באפסנאות בתהליך הקליטה ומקבל מדי ב׳ ותג יחידה. טכנאים זכאים לשני זוגות מדי טכנאי.'},
+{t:'new',h:'דו״ח 1',b:'כל החיילים מדווחים באפליקציית דו״ח 1 עד השעה 09:00 בכל יום.'},
+{t:'new',h:'השלמת 12 שנות לימוד',b:'חיילים שחסרות להם 12 שנות לימוד יכולים להשלים אותן במהלך השירות.'},
+{t:'new',h:'מחיקת רישום פלילי',b:'חיילים עם רישום פלילי מלפני השירות וללא עבירות במהלכו זכאים לתהליך מחיקה.'},
+{t:'hova',h:'איפה קונים עם התווים בחוגר',b:'אפשר לממש את התווים שבחוגר ברשתות: יינות ביתן, קרפור, שופרסל, כוורת, ביסטופ עיר הבהדים, ויקטורי נתיבות ושפע ברכת השם. לשאלות: משרד הת״ש שדות האלה.'},
+{t:'hova',h:'תחבורה ציבורית',b:'חיילי חובה נוסעים בתחבורה הציבורית ללא תשלום עם חוגר בתוקף.'},
+{t:'hova',h:'מענק שחרור ופיקדון',b:'בשחרור משולם מענק ונצבר פיקדון אישי ללימודים, דיור, עסק או חתונה. הסכומים המעודכנים באתר כל זכות.'},
+];
+const S=[
+{id:'shalishut',h:'נהלי שלישות',c:[
+ ['דו״ח 1','כל החיילים נדרשים להשתמש באפליקציית דו״ח 1 ולדווח עד השעה 09:00.'],
+ ['חופשות','חייל חובה זכאי בשנה קלנדרית ל־18 ימי חופשה ול־5 ימי מפקד. צבירת ימי חופשה תלויה ברמת הפעילות. יש לתכנן את ימי החופשה מול המפקדים.'],
+ ['דלת פתוחה','אחת לחודש מתקיים מופע ״דלת פתוחה״ אצל מפקדי הטייסות ומפקד הכנף: הזדמנות להעלות פערים, אתגרים ונושאים חשובים לכם, בשיח פתוח וישיר מול המפקדים הבכירים. המעוניינים להירשם מתאמים מול הלשכות הרלוונטיות. בנוסף, אפשר לגשת לשיחה אצל מפקד היחידה לאחר פנייה ישירה למפקד הישיר.'],
+ ['פורום משפיעים','פורום שבו חיילים וחיילות נפגשים אחת לחודש עם סגן מפקד הבסיס, כדי לדון, להציף ולתת מענה לפערים, אתגרים ורעיונות לשיפור חוויית השירות בבסיס. מספר המקומות מוגבל, ובעקבות שחרורים נפתחו מקומות נוספים. רוצים להשתתף? פנו למפקדים שלכם.'],
+ ['קבוצת העדכונים של הבסיס','כל העדכונים השוטפים בקבוצת הוואטסאפ: https://chat.whatsapp.com/FXjNPVUrMZ2KTNFEuCS1w5'],
+ ['קצונה','כל הפרטים על התהליך אצל שלישי היחידות, כולל עלון קצונה.']]},
+{id:'logistics',h:'שירותי לוגיסטיקה',c:[
+ ['שעות פתיחה','אפסנאות, נשקייה ואפסנכ״ל: 09:00–12:00 ו־13:00–16:30.'],
+ ['אפסנאות','כל חייל חדש עובר באפסנאות בקליטה ומקבל מדי ב׳ ותג יחידה. טכנאים זכאים לשני זוגות מדי טכנאי.'],
+ ['נשקייה','חייל ששומר מגיע לנשקייה לחתום על נשק וציוד, ובשמירות חורף גם על חרמונית. בחתימה מציגים חוגר ואישור מטווח בתוקף.'],
+ ['כביסה','מכונות כביסה ומייבשים במתחמי המגורים. נוזל כביסה מושכים מהאפסנאות דרך אחראי המגורים.']]},
+{id:'food',h:'שעות חד״א וסופר',t:true,c:[
+ ['חדר אוכל',[['בוקר','7:00–7:45'],['צהריים','11:30–13:30'],['ערב','17:30–18:45'],['שבת בצהריים','12:00–13:00'],['שישי בערב ומוצ״ש','לפי פרסום רב הכנף']]],
+ ['סופר האלה (שק״ם)',[['ראשון–רביעי','8:30–10:30, 12:00–16:00, 18:30–22:30'],['חמישי','9:00–15:00, 19:00–22:30'],['שישי','9:00–11:00, 12:30–15:00'],['מוצ״ש','שעה אחרי צאת שבת']]],
+ ['חדר כושר',[['ראשון–חמישי, בוקר','7:00–10:00'],['ראשון–חמישי, ערב','17:30–21:30'],['חוגים','פילאטיס, יוגה, ספינינג, כוח'],['עדכונים','https://chat.whatsapp.com/CnJYc21Ipqo9ljNQw5pTlt']]]]},
+{id:'medical',h:'שירותי רפואה',c:[
+ ['מרפאת הכנף','רפואת שגרה, תרופות קבועות, רפואה תעסוקתית ומעבדה. בשגרה 08:00–17:00, ולאירועי חירום מענה 24/7. בכל מקרה רפואי מתקשרים למרפאה: 0000.'],
+ ['מרפאת שיניים','בדיקות, סילוק אבנית, סתימות, טיפולי שורש, עקירות וטיפולים נוספים לפי הצורך. לתור: 0000.'],
+ ['רפואה מונעת ותברואה','ייעוץ אישי עם דיאטנית קלינית, קרם הגנה, אלטושים, אלכוג׳ל וזבובונים, והדברה במשרדים ובמגורים לפי הצורך.'],
+ ['קפ״ס','פנייה לגורמי בריאות הנפש נעשית דרך המפקדים או המרפאה.']]},
+{id:'education',h:'חינוך',c:[
+ ['השלמת 12 שנות לימוד','חיילים שחסרות להם 12 שנות לימוד יכולים להשלים במהלך השירות.'],
+ ['מחיקת רישום פלילי','לחיילים עם רישום מלפני השירות וללא עבירות במהלכו.'],
+ ['אולפנית','קורס לעולים עם סימול עברית 5/6. מי שלא יוצא לקורס יכול לקבל שיעור עברית שבועי בזום או קורס מקוצר של שבוע.'],
+ ['תגלית','לחיילים ששולטים בשפות נוספות ומשרתים לפחות שנה: שבוע טיול עם נוער יהודי מהתפוצות. באישור מפקד.'],
+ ['קורס נתיב','לחיילים שאינם יהודים לפי ההלכה ומעוניינים להתגייר: היסטוריה, ציונות, תנ״ך ומעגל השנה, עם סיורים והתנדבויות. מתכונת סגורה, ופתוחה לבעלי ת״ש 3 ומעלה.']]},
+{id:'religion',h:'דת ורבנות',c:[
+ ['זמני תפילות','שחרית 7:20 (ראש חודש 7:10). מנחה: חורף 12:30, קיץ 13:15. ערבית: חורף 19:00, קיץ 20:00.'],
+ ['שבתות וחגים','הלו״ז מפורסם בדוא״ל הצבאי ובלוחות המודעות. נרות בכניסה לחד״א, קידוש בליל שבת ולפי בקשה גם בצהריים וסעודה שלישית, הבדלה בבית הכנסת. שומרי שבת: להימנע ממים חמים בשבת.'],
+ ['ימי ישיבה','פעם בחודש, יום שיעורי תורה בבית הכנסת. כל חייל וחיילת דתיים ומסורתיים זכאים להשתתף.'],
+ ['פטור זקן דתי','קובעים דרך המפקד ראיון עם הרב, ומגיעים עם טופס בקשה חתום על ידי מפקד ממליץ.']]},
+{id:'discipline',h:'משמעת והופעה',c:[
+ ['חולצה','תמיד בתוך המכנסיים עם חגורה. מתחת למדים גופייה ללא כיתוב, לבנה או ירוק זית. במערך הטכני: מדי טכנאי עם גופייה כחול כהה.'],
+ ['חורף','צעיף שחור רק עם מעיל. כובע גרב שחור או ירוק זית על בגדי עבודה. על המעיל סמל יחידה. אסור פליז על מדי א׳.'],
+ ['נעליים וגרביים','בחובה נועלים רק נעליים צבאיות שנופקו, בלי סנדלים על בגדי עבודה. נעל גבוהה: גרב אפורה או שחורה. נעל חצי: לבנה, אפורה או שחורה.'],
+ ['תכשיטים','בנים נשואים: טבעת נישואים בלבד. בנות: שתי טבעות וטבעת נישואים, שרשרת אחת וזוג עגילים אחד; בחובה עגילים צמודים לתנוך.'],
+ ['ציפורניים','חיילים לא צובעים. חיילות: צבע אחיד בלק שקוף, ורוד או לבן פנינה.'],
+ ['דיסקית','מוסתרת מתחת למדים. בנעליים גבוהות חובה לשאת דיסקית נוספת.'],
+ ['זקן','אסור לגדל זקן ללא פטור. פטורים: דתי, אישי ורפואי. חייל עם פטור נושא אותו בכל עת.'],
+ ['דו״ח מ״צ','שיפוט אצל מפקד היחידה.']]},
+{id:'yohalam',h:'יוהל״ם: מרחב בטוח',c:[
+ ['התנהגויות אסורות','התנכלות, סחיטה באיומים, מעשה מגונה, פרסום מיני, התייחסות מבזה ומשפילה, התייחסויות חוזרות למיניות, הצעות חוזרות, אווירה מטרידה, ניצול יחסי מרות ואלימות במשפחה.'],
+ ['למי פונים','מפקד או מפקדת, ממונת יוהל״ם יחידתית, מהו״ת: 1111 שלוחה 5 ואז 2, מצ״ח (רצוי בתיאום עם מהו״ת), קפ״ס או רופא היחידה.'],
+ ['ממונת יוהל״ם יחידתית','קטיה: 0000.']]},
+{id:'idcards',h:'תאי תעודות בצה״ל',c:[
+ ['מרכז','שלישות ראשית · רותם דהן · 03-6792605 · 8:00–17:00 · כל ההרשאות\nמחנה נחמיה, פקמ״ז · שחר זגמן · 02-5694236 · 9:00–14:00 · סדיר ואע״צ\nמחנה קריה, רבין · דיאגו רמתג · 03-5693913 · 8:00–17:00 · סדיר, מילואים ואע״צ\nמרכז תע״ץ, תל השומר · אלונה זאבי · ‎*6007 · 8:30–16:00 · תעודות אע״צ'],
+ ['צפון','מחנה שמשון · בר כהן · 04-6513847 · 9:00–14:00 · סדיר ואע״צ\nמפקדת פצ״ן · אורי מרים יפרח · א׳–ד׳ 8:30–14:30, ה׳ 8:30–13:30 · סדיר, אע״צ, של״ת, שוחר ומילואים\nמחנה פלוגות · ליאת כהן · פנייה במייל · 8:00–17:00 · סדיר · התא לא פעיל כרגע'],
+ ['דרום','קריית ההדרכה, מחנה שרון · ליאת בנאבו · 073-3772345 · א׳,ג׳ 8:30–15:30, ב׳,ד׳ 8:30–17:00, ה׳ 9:00–12:00 · סדיר, של״ת ואע״צ\nקסטינה, מז״י · אמיר צאנו · 050-8120222 · 8:00–15:00 · סדיר\nשיזפון · ז׳אק סויסה · 053-5276309 · 8:00–17:00 · סדיר, שוחר ושל״ת\nאוגמר 80 · בן בנדט · הגעה בתיאום מראש במייל בלבד · 9:00–15:00 · סדיר, אע״צ, שוחר'],
+ ['שימו לב','תעודות שעלו לארנק הצה״לי לא יאושרו להנפקה פיזית. מומלץ להתקשר לפני שמגיעים לתא, חבל להגיע סתם.']]},
+{id:'transport',h:'היסעים',c:[]}];
+// shuttle timetable: day keys 0=Sun, 1=Mon-Wed, 4=Thu, 5=Fri
+const BUS=[
+ {n:'מהכנף לרכבת קריית מלאכי',out:1,d:{0:'08:20 12:00 15:00 17:10',1:'08:20 10:00 12:00 15:00 17:10',4:'08:20 10:00 12:00 13:00 14:00 15:00 17:10',5:'08:25 10:15 11:30'}},
+ {n:'מרכבת קריית מלאכי אל הכנף',d:{0:'08:05 09:05 10:05 11:05 12:05 13:05 16:05',1:'08:05 09:05 11:05 13:05 16:05',4:'08:05 09:05 11:05 13:05 16:05',5:'08:10 09:10 11:10'}},
+ {n:'מהכנף לרכבת בית שמש',out:1,d:{0:'09:20 16:30',1:'16:30',4:'14:00 16:30',5:'09:25'}},
+ {n:'מרכבת בית שמש אל הכנף',d:{0:'08:00 09:45 16:50',1:'07:50 16:50',4:'07:50 14:40 16:50',5:'09:45'}},
+ {n:'מהכנף לצומת מסמיה',out:1,d:{0:'08:20 12:00 15:00 17:10',1:'08:20 10:00 12:00 15:00 17:10',4:'08:20 10:00 12:00 13:00 14:00 15:00 17:10',5:'08:25 10:15 11:30'}},
+ {n:'מצומת מסמיה אל הכנף',d:{0:'07:50 08:50 09:50 10:50 12:50 15:50',1:'07:50 08:50 10:50 12:50 15:50',4:'07:50 08:50 10:50 12:50',5:'07:50 08:50 10:50'}}];
+const DK=[[0,'ראשון'],[1,'שני–רביעי'],[4,'חמישי'],[5,'שישי']];
+const busDay=d=>d===0?0:d<=3?1:d===4?4:d===5?5:null;
+function nextBus(b,now){const k=busDay(now.getDay()),t=now.getHours()*60+now.getMinutes();const x=k===null?null:b.d[k].split(' ').find(x=>m(x)>=t);if(x)return x;
+  for(let i=1;i<7;i++){const dd=(now.getDay()+i)%7,kk=busDay(dd);if(kk!==null)return `אין עוד היום · הבאה ${i===1?'מחר':'ביום '+DN[dd]} ב־${b.d[kk].split(' ')[0]}`}}
+S.find(s=>s.id==='transport').t=true;
+S.find(s=>s.id==='transport').c=BUS.map(b=>[b.n,DK.map(([k,l])=>[l,b.d[k].split(' ').join(' · ')])]);
+const PH=[['מרפאת הכנף','0000','בשגרה 08:00–17:00, חירום 24/7'],['מרפאת שיניים','0000','קביעת תורים'],['מפי״כ','0000','שלוחה פנימית'],['חמ״ל','0000','שלוחה פנימית'],['ממונת יוהל״ם, קטיה','0000',''],['מהו״ת','1111','שלוחה 5 ואז 2'],['ער״ן, עזרה נפשית','1201','24/7'],['מד״א · משטרה','101 · 100','חירום']];
+// opening hours: day 0=Sun..6=Sat, slots in minutes
+const m=s=>{const[a,b]=s.split(':');return a*60+ +b};
+const sl=(...r)=>r.map(x=>x.split('-').map(m));
+const H=[
+{n:'חדר אוכל',d:{0:sl('7:00-7:45','11:30-13:30','17:30-18:45'),1:0,2:0,3:0,4:0,5:sl('7:00-7:45','11:30-13:30'),6:sl('12:00-13:00')},x:'שישי בערב ומוצ״ש לפי פרסום רב הכנף'},
+{n:'סופר האלה',d:{0:sl('8:30-10:30','12:00-16:00','18:30-22:30'),1:0,2:0,3:0,4:sl('9:00-15:00','19:00-22:30'),5:sl('9:00-11:00','12:30-15:00')},x:'מוצ״ש: נפתח שעה אחרי צאת שבת'},
+{n:'חדר כושר',d:{0:sl('7:00-10:00','17:30-21:30'),1:0,2:0,3:0,4:0}},
+{n:'מרפאת הכנף',d:{0:sl('8:00-17:00'),1:0,2:0,3:0,4:0},x:'חירום 24/7: 0000'},
+{n:'אפסנאות ונשקייה',d:{0:sl('9:00-12:00','13:00-16:30'),1:0,2:0,3:0,4:0}}];
+H.forEach(h=>{let p=null;for(let i=0;i<7;i++){if(h.d[i]===0)h.d[i]=p;p=h.d[i]||null;if(h.d[i]===undefined)h.d[i]=null}});
+const hm=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function status(h,now){
+  const d=now.getDay(),t=now.getHours()*60+now.getMinutes(),s=h.d[d]||[];
+  for(const[a,b]of s){if(t>=a&&t<b)return{on:1,txt:`פתוח עכשיו · עד ${hm(b)}`}}
+  const nx=s.find(([a])=>a>t);if(nx)return{on:0,txt:`סגור · נפתח היום ב־${hm(nx[0])}`};
+  for(let i=1;i<7;i++){const dd=(d+i)%7,ss=h.d[dd];if(ss&&ss.length)return{on:0,txt:`סגור · נפתח ${i===1?'מחר':'ביום '+DN[dd]} ב־${hm(ss[0][0])}`}}
+  return{on:0,txt:'סגור'};
+}
+function tick(){
+  const now=new Date();
+  document.getElementById('clock').textContent=`יום ${DN[now.getDay()]}, ${hm(now.getHours()*60+now.getMinutes())} · לפי שעות השגרה בעלון`;
+  document.getElementById('nowg').innerHTML=H.map(h=>{const s=status(h,now);return`<div class="st"><b>${h.n}</b><span class="pill ${s.on?'on':'off'}">${s.txt}</span>${h.x?`<span class="h">${h.x}</span>`:''}</div>`}).join('');
+}
+tick();setInterval(tick,30000);
+
+document.getElementById('ph').innerHTML=PH.map(([n,p,s])=>`<div><b>${n}</b><span class="num">${p}</span>${s?`<small>${s}</small>`:''}</div>`).join('');
+
+
+const log=document.getElementById('log'),f=document.getElementById('f'),t=document.getElementById('t');
+const clk=()=>{const d=new Date();return hm(d.getHours()*60+d.getMinutes())};
+const IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>';
+const IB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 00-6 6v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const fmt=s=>esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(0\d{1,2}-\d{7})/g,'<a class="ph" href="tel:$1">$1</a>').replace(/https:\/\/chat\.whatsapp\.com\/\w+/g,u=>`<a class="wa" href="${u}" target="_blank" rel="noopener">הצטרפות לקבוצת הוואטסאפ</a>`);
+function bubble(c,x,acts){
+  const d=document.createElement('div');d.className='msg '+c;
+  d.innerHTML=`<div class="tx">${fmt(x)}</div><time>${clk()}</time>`;
+  if(acts&&acts.length){const a=document.createElement('div');a.className='acts';
+    acts.forEach(([ic,l,go])=>{const b=document.createElement('button');b.type='button';b.className='act';b.innerHTML=ic+esc(l);b.onclick=go;a.appendChild(b)});d.appendChild(a)}
+  log.appendChild(d);d.scrollIntoView({block:'nearest'});log.scrollTop=log.scrollHeight;return d;
+}
+const user=x=>bubble('u',x);
+const SOS='*את/ה לא לבד.* אפשר לפנות עכשיו:\n• המפקד/ת הישיר/ה\n• *ממונת יוהל״ם, קטיה:* 0000\n• *מהו״ת:* 1111, שלוחה 5 ואז 2\n• *קפ״ס:* דרך המפקדים או המרפאה, 0000\n• *ער״ן:* 1201, זמין 24/7\n• *בחירום:* מד״א 101, משטרה 100';
+const val=b=>Array.isArray(b)?b.map(([k,v])=>`*${k}:* ${v}`).join('\n'):b;
+const kidsOf=id=>S.find(s=>s.id===id).c.map(([h,b])=>({n:h,a:val(b)}));
+const ROOT={n:'התפריט הראשי',kids:[
+ {n:'קשה לי / נפגעתי',d:'מענה מיידי וגורמי סיוע',sos:1,a:SOS},
+ {n:'שלישות וחופשות',kids:kidsOf('shalishut')},
+ {n:'זכויות ת״ש',kids:R.map(r=>({n:r.h,a:r.b}))},
+ {n:'חדר אוכל, סופר וכושר',kids:kidsOf('food')},
+ {n:'היסעים',d:'ההסעה הבאה, קריית מלאכי, בית שמש, מסמיה',kids:[
+   {n:'ההסעות הבאות מהכנף',a:()=>busNow(1)},
+   {n:'ההסעות הבאות אל הכנף',a:()=>busNow(0)},
+   ...BUS.map(b=>({n:b.n,a:()=>DK.map(([k,l])=>`*${l}:* ${b.d[k].split(' ').join(' · ')}`).join('\n')+`\n\n*ההסעה הבאה:* ${nextBus(b,new Date())}`}))]},
+ {n:'לוגיסטיקה ותעודות',d:'אפסנאות, נשקייה, כביסה, תאי תעודות',kids:[...kidsOf('logistics'),{n:'תאי תעודות (חוגר)',kids:kidsOf('idcards')}]},
+ {n:'רפואה ובריאות',kids:kidsOf('medical')},
+ {n:'תפילות ורבנות',kids:kidsOf('religion')},
+ {n:'משמעת והופעה',kids:kidsOf('discipline')},
+ {n:'חינוך ולימודים',kids:kidsOf('education')},
+ {n:'יוהל״ם, מרחב בטוח',kids:kidsOf('yohalam')},
+ {n:'מה פתוח עכשיו',d:'לפי השעה הנוכחית',a:()=>H.map(h=>`*${h.n}:* ${status(h,new Date()).txt}`).join('\n')},
+ {n:'חירום וטלפונים חשובים',d:'מרפאה, חמ״ל, מפי״כ, יוהל״ם',a:'*קידומת לטלפון מטכ״לי:* 0000\n'+PH.map(([n,p,s])=>`*${n}:* ${p}${s?' ('+s+')':''}`).join('\n')},
+ {n:'הידעת? האיילנדרים',d:'נהלי התנהגות בכנף',a:'האיילנדים הובאו לכנף לפני עשרות שנים כדי לאכול דשא ועשבים ולמנוע שריפות, ומאז התרבו למאות.\n1. אסור ללטף, להאכיל או ליצור כל מגע איתם.\n2. סוגרים פחים ולא מפזרים זבל.\n3. חיה פצועה או צער בעלי חיים: פונים לתברואנית הכנף.'}]};
+(function link(n){(n.kids||[]).forEach(k=>{k.up=n;if(k.kids&&!k.d)k.d=k.kids.slice(0,3).map(x=>x.n).join(', ')+(k.kids.length>3?'…':'');link(k)})})(ROOT);
+function busNow(out){const now=new Date();
+  return (busDay(now.getDay())===null?'אין הסעות בשבת.\n':'')+BUS.filter(b=>!!b.out===!!out).map(b=>`*${b.n}:* ${nextBus(b,now)}`).join('\n')+`\n\nנכון ל־${clk()}, לפי לוח ההסעות.`}
+const chat=document.getElementById('chat'),rows=document.getElementById('rows'),shT=document.getElementById('shT');
+function closeSheet(){chat.classList.remove('open')}
+function openSheet(n){
+  shT.textContent=n===ROOT?'פתחו תפריט':n.n;
+  rows.innerHTML='';
+  n.kids.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='row'+(k.sos?' sos':'')+(k.ic?' has':'');
+    const txt=esc(k.n)+(k.d?`<small>${esc(k.d)}</small>`:'');b.innerHTML=k.ic?`<span class="ic"><i class="ti ti-${k.ic}" aria-hidden="true"></i></span><span>${txt}</span>`:txt;
+    b.onclick=()=>{closeSheet();user(k.n);setTimeout(()=>go(k),250)};rows.appendChild(b)});
+  chat.classList.add('open');rows.scrollTop=0;setTimeout(()=>rows.firstChild&&rows.firstChild.focus(),260);
+}
+document.getElementById('shX').onclick=closeSheet;document.getElementById('shade').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function typing(fn){const d=document.createElement('div');d.className='msg b typing';d.setAttribute('aria-label','מקליד');d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;setTimeout(()=>{d.remove();fn()},RM?150:650)}
+const toMain=['','חזרה לתפריט הראשי',()=>{user('חזרה לתפריט הראשי');typing(mainMenu)}];toMain[0]=IB;
+function mainMenu(){bubble('b','*תפריט ראשי*',[[IM,'פתחו תפריט',()=>openSheet(ROOT)]])}
+const go=n=>typing(()=>show(n));
+function show(n){
+  if(n.kids){bubble('b',`*${n.n}*\nבחרו נושא מהתפריט:`,[[IM,'פתחו תפריט',()=>openSheet(n)],toMain]);return}
+  const a=typeof n.a==='function'?n.a():n.a,acts=[];
+  if(n.up&&n.up!==ROOT)acts.push([IM,`עוד ב${n.up.n}`,()=>openSheet(n.up)]);
+  acts.push(toMain);bubble('b',`*${n.n}*\n${a}`,acts);
+}
+function greet(){bubble('b','שלום, אני איילנדבוט 👋\n\nבוט שמרכז את המידע השימושי של שדות האלה. בחרו מהתפריט כדי לקבל מענה מיידי, או פשוט כתבו שאלה בשפה חופשית.');mainMenu()}
+greet();
+const ICONS={'קשה לי / נפגעתי':'heart-handshake','שלישות וחופשות':'calendar-event','זכויות ת״ש':'coin','חדר אוכל, סופר וכושר':'tools-kitchen-2','היסעים':'bus','לוגיסטיקה ותעודות':'id','רפואה ובריאות':'first-aid-kit','תפילות ורבנות':'book','משמעת והופעה':'shirt','חינוך ולימודים':'school','יוהל״ם, מרחב בטוח':'shield-heart','מה פתוח עכשיו':'clock','חירום וטלפונים חשובים':'phone','הידעת? האיילנדרים':'paw'};
+ROOT.kids.forEach(k=>k.ic=ICONS[k.n]);
+const find=(n,name)=>{for(const k of n.kids||[]){if(k.n===name)return k;const r=find(k,name);if(r)return r}};
+const QK=[['bus','ההסעה הבאה','ההסעות הבאות מהכנף'],['clock','מה פתוח עכשיו','מה פתוח עכשיו'],['beach','חופשות','חופשות'],['phone','טלפונים','חירום וטלפונים חשובים'],['heart-handshake','קשה לי','קשה לי / נפגעתי']];
+const qd=document.getElementById('quick');
+QK.forEach(([ic,l,name])=>{const node=find(ROOT,name);if(!node)return;const b=document.createElement('button');b.type='button';b.className='qk'+(node.sos?' sos':'');b.innerHTML=`<i class="ti ti-${ic}" aria-hidden="true"></i>${esc(l)}`;b.onclick=()=>{closeSheet();user(l);go(node)};qd.appendChild(b)});
+const noic=()=>document.body.classList.add('noic');
+const icOK=()=>[...document.fonts].some(f=>/tabler/i.test(f.family)&&f.status==='loaded');
+try{document.fonts.load('20px "tabler-icons"').then(()=>{if(!icOK())setTimeout(()=>{if(!icOK())noic()},2500)},noic)}catch(e){noic()}
+document.getElementById('home').onclick=()=>{closeSheet();log.innerHTML='';greet()};
+const LEAVES=[];(function walk(n){(n.kids||[]).forEach(k=>k.kids?walk(k):LEAVES.push(k))})(ROOT);
+const KW={'חדר אוכל':'ארוחה ארוחת ארוחות לאכול אוכל','חורף':'לבוש ללבוש קר מעיל','חולצה':'לבוש מדים','סופר האלה (שק״ם)':'שקם קניות לקנות סופר מכולת','ימי חופשה':'חופש יציאה','מרפאת הכנף':'מרפאה רפאה רופא חולה גימלים','קפ״ס':'נפשי פסיכולוג קב״ן','ההסעות הבאות מהכנף':'הסעה הסעות הבאה אוטובוס שאטל יציאה','ההסעות הבאות אל הכנף':'הסעה הסעות לבסיס','מהכנף לרכבת קריית מלאכי':'מלאכי רכבת','מהכנף לרכבת בית שמש':'שמש','מהכנף לצומת מסמיה':'מסמיה','איפה קונים עם התווים בחוגר':'תו תווים לקנות קונים רשתות','פורום משפיעים':'פורום להשפיע סגן','דלת פתוחה':'מפקד הכנף שיחה','קבוצת העדכונים של הבסיס':'וואטסאפ קבוצה עדכונים','חדר כושר':'אימון ספורט וואטסאפ','מרכז':'תעודה חוגר תעודות איבדתי אבד הנפקת','שימו לב':'ארנק דיגיטלי תעודה חוגר אבד','למי פונים':'הטרדה פגיעה','מה פתוח עכשיו':'פתוח עכשיו','חירום וטלפונים חשובים':'טלפון טלפונים מספר חמל מפיכ','הידעת? האיילנדרים':'איילנד איילנדים חיות'};
+const STOP=new Set(['מה','מתי','איך','איפה','למי','של','את','אני','לי','יש','אם','זה','כמה','האם','מותר','אפשר','צריך','רוצה','מגיע','מגיעים','עם','על','פתוח','פתוחה','פתוחים','סגור','שעות','זה']);
+function local(qs){
+  const w=qs.replace(/[?.,!״׳"']/g,' ').split(/\s+/).filter(x=>x.length>1&&!STOP.has(x)).map(x=>x.length>3?x.replace(/^(וה|ה|ו|ב|ל|מ|ש)/,''):x);
+  const nz=s=>s.replace(/[״׳"'*]/g,'');
+  let best=null,sc=0;for(const L of LEAVES){const hh=nz(L.n+' '+(KW[L.n]||'')),txt=hh+' '+nz(L.up.n)+' '+(typeof L.a==='string'?nz(L.a):'');const n=w.reduce((a,x)=>a+(hh.includes(x)?3:txt.includes(x)?1:0),0);if(n>sc){sc=n;best=L}}
+  return best;
+}
+const URG=/פגיע|הטרד|התאבד|מצוקה נפשית|אלימות|לפגוע בעצמי|רע לי/;
+function ask(){
+  const qs=t.value.trim();if(!qs)return;
+  t.value='';user(qs);closeSheet();
+  setTimeout(()=>{
+    if(URG.test(qs)){go(ROOT.kids[0]);return}
+    const L=local(qs);
+    if(L)go(L);else typing(()=>bubble('b','לא מצאתי תשובה לשאלה הזו. נסו לבחור נושא מהתפריט, או פנו לת״ש, לשלישות או למפקד.',[[IM,'פתחו תפריט',()=>openSheet(ROOT)]]));
+  },250);
+}
+f.addEventListener('submit',e=>{e.preventDefault();ask()});
+t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+}
+</script>
+</body>
+</html>
