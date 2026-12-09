@@ -142,11 +142,23 @@ footer b{font-size:24px;font-weight:700;display:block;color:#fff}
   .msg{max-width:92%}
   nav,.hero .t,.scene{display:none}
   .hero{padding:0}.hero .wrap{gap:0}
-  .hero .chat{height:100svh;border-radius:0;border:0;box-shadow:none}
+  .hero .chat{height:calc(100svh - var(--tb));height:calc(100dvh - var(--tb));border-radius:0;border:0;box-shadow:none}
   .sheet{border-radius:20px 20px 0 0}
   .bar{padding-top:max(10px,env(safe-area-inset-top))}
-  form.in{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .quick{flex-wrap:wrap;overflow:visible;gap:6px}
+  .tabs{display:flex}
+  body{padding-bottom:var(--tb)}
+  body[data-tab="chat"] #now,body[data-tab="chat"] #phones,body[data-tab="chat"] footer{display:none}
+  body[data-tab="now"] .hero,body[data-tab="now"] #phones,body[data-tab="now"] footer{display:none}
+  body[data-tab="phones"] .hero,body[data-tab="phones"] #now{display:none}
+  #now,#phones{padding-top:max(20px,env(safe-area-inset-top));min-height:calc(100dvh - var(--tb))}
 }
+:root{--tb:calc(60px + env(safe-area-inset-bottom))}
+.tabs{display:none;position:fixed;inset:auto 0 0 0;z-index:30;height:var(--tb);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;font:600 13px var(--f);color:var(--mute);cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-selected="true"]{color:var(--forest)}
+@media(max-width:600px){.tabs{display:flex}}
 </style>
 </head>
 <body>
@@ -202,6 +214,17 @@ footer b{font-size:24px;font-weight:700;display:block;color:#fff}
   <b>מאחלים בהצלחה ושירות מוצלח!</b>
   גף כ״א חובה, שדות האלה. נכתב בלשון זכר אך מיועד לנשים ולגברים כאחד. המידע מבוסס על עלון החייל החדש ואינו מחליף פקודות; בכל ספק פנו לשלישות היחידות ולמפקדים.
 </div></footer>
+
+<div class="tabs" role="tablist" aria-label="ניווט">
+  <button type="button" role="tab" data-t="chat" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>צ׳אט</button>
+  <button type="button" role="tab" data-t="now" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>פתוח עכשיו</button>
+  <button type="button" role="tab" data-t="phones" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>טלפונים</button>
+</div>
+<script>
+(function(){const b=document.body,bs=[...document.querySelectorAll('.tabs button')];
+function setTab(t){b.dataset.tab=t;bs.forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));scrollTo(0,0)}
+bs.forEach(x=>x.onclick=()=>setTab(x.dataset.t));setTab('chat');})();
+</script>
 
 <script>
 {
